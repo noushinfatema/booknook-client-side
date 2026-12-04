@@ -1,11 +1,12 @@
-import { authClient } from "./auth-client";
+import { getTokenFromClient } from "./getTokenFromClient";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export async function getAuthHeaders(): Promise<HeadersInit> {
-  const { data } = await authClient.token();
+  const token = await getTokenFromClient();
+
   return {
     "Content-Type": "application/json",
-    ...(data?.token ? { Authorization: `Bearer ${data.token}` } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }

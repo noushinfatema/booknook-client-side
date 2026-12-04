@@ -12,6 +12,7 @@ export default function AddBookPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [imageUrl, setImageUrl] = useState<string>("");
+  const [previewError, setPreviewError] = useState<boolean>(false);
 
   useEffect(() => {
     document.title = "BookNook | Add Book";
@@ -30,36 +31,45 @@ export default function AddBookPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
+    if (submitting) return;
 
-    const formData = new FormData(e.currentTarget);
+    setSubmitting(true);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     try {
+      const headers = await getAuthHeaders();
+      if (!("Authorization" in headers)) {
+        throw new Error("Session expired. Please log in again.");
+      }
+
       const newBook = {
         title: String(formData.get("title") ?? "").trim(),
         author: String(formData.get("author") ?? "").trim(),
         category: String(formData.get("category") ?? "Fiction"),
-        totalCopies: Number(formData.get("totalCopies") ?? 1),
+        totalCopies: Math.max(1, Number(formData.get("totalCopies") ?? 1)),
         image: imageUrl.trim(),
         description: String(formData.get("description") ?? "").trim(),
         userName: session.user.name,
         userEmail: session.user.email,
       };
 
-      const headers = await getAuthHeaders();
       const res = await fetch(`${API_URL}/books`, {
         method: "POST",
         headers,
         body: JSON.stringify(newBook),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.message || "Failed to add book.");
+        throw new Error(data.message || data.msg || "Failed to add book.");
       }
 
       toast.success("Book added to BookNook!");
+      form.reset();
+      setImageUrl("");
       router.push("/my-books");
+      router.refresh();
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -80,7 +90,7 @@ export default function AddBookPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Book Title & Author */}
+        
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-base-content">
@@ -109,7 +119,7 @@ export default function AddBookPage() {
             </div>
           </div>
 
-          {/* Category & Total Copies */}
+      
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-base-content">
@@ -145,7 +155,7 @@ export default function AddBookPage() {
             </div>
           </div>
 
-          {/* Book Cover Image URL */}
+         
           <div>
             <label className="mb-1.5 block text-sm font-medium text-base-content">
               Book Image URL
@@ -155,38 +165,46 @@ export default function AddBookPage() {
               name="image"
               required
               value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
+              onChange={(e) => {
+                setImageUrl(e.target.value);
+                setPreviewError(false);
+              }}
               placeholder="https://i.ibb.co/your-book-cover.jpg"
               className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
             />
             <p className="mt-1.5 text-xs text-base-content/60">
-              Upload your cover to ImgBB or Postimages and paste the direct image URL here.
+              Paste the image URL here.
             </p>
 
-            {/* Live Cover Preview */}
+         
             {imageUrl && (
               <div className="mt-3 flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 p-3">
-                <img
-                  src={imageUrl}
-                  alt="Book Cover Preview"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="h-24 w-16 rounded-lg border border-base-300 object-cover"
-                />
+                {!previewError ? (
+                  <img
+                    src={imageUrl}
+                    alt="Book Cover Preview"
+                    onError={() => setPreviewError(true)}
+                    className="h-24 w-16 rounded-lg border border-base-300 object-cover"
+                  />
+                ) : (
+                  <div className="flex h-24 w-16 items-center justify-center rounded-lg border border-dashed border-red-300 bg-red-50 text-center text-[10px] text-red-600 px-1">
+                    Invalid URL
+                  </div>
+                )}
                 <div>
                   <p className="text-xs font-semibold text-base-content">
-                    Cover Preview
+                    {previewError ? "Could not load image" : "Cover Preview"}
                   </p>
                   <p className="text-xs text-base-content/60">
-                    This image will appear on the book card and details page.
+                    {previewError
+                      ? "Make sure you copied the direct image link (ending in .jpg or .png)."
+                      : "This image will appear on the book card and details page."}
                   </p>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Short Description */}
           <div>
             <label className="mb-1.5 block text-sm font-medium text-base-content">
               Short Description
@@ -200,7 +218,6 @@ export default function AddBookPage() {
             />
           </div>
 
-          {/* Read-Only User Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-base-content/70">
