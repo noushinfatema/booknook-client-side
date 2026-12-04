@@ -1,0 +1,16 @@
+<svg width="132" height="32" viewBox="0 0 132 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+  <rect x="2" y="4" width="24" height="24" rx="6" fill="#161616" />
+  
+  
+  <path d="M8 11.5C8 10.95 8.45 10.5 9 10.5H13.5C13.78 10.5 14 10.72 14 11V21.5C14 21.22 13.78 21 13.5 21H9C8.45 21 8 20.55 8 20V11.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />
+  <path d="M20 11.5C20 10.95 19.55 10.5 19 10.5H14.5C14.22 10.5 14 10.72 14 11V21.5C14 21.22 14.22 21 14.5 21H19C19.55 21 20 20.55 20 20V11.5Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />
+  
+  
+  <path d="M16 10.5V15.5L17.25 14.3L18.5 15.5V10.5H16Z" fill="#7A203B" />
+
+  
+  <text x="33" y="22" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-weight="bold" font-size="18" letter-spacing="-0.3" fill="#1A1A1A">
+    Book<tspan fill="#7A203B">Nook</tspan>
+  </text>
+</svg>

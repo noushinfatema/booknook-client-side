@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="cupcake">
+    <html lang="en" data-theme="booknook">
       <body className={`${inter.variable} ${merriweather.variable} font-sans min-h-screen flex flex-col bg-base-100 text-base-content`}>
         <Navbar />
         <main className="grow">
