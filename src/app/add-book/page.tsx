@@ -3,7 +3,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { UploadCloud } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { API_URL, getAuthHeaders } from "@/lib/api";
 
@@ -12,8 +11,7 @@ export default function AddBookPage() {
   const { data: session, isPending } = useSession();
 
   const [submitting, setSubmitting] = useState(false);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string>("");
+  const [imageUrl, setImageUrl] = useState<string>("");
 
   useEffect(() => {
     document.title = "BookNook | Add Book";
@@ -30,44 +28,20 @@ export default function AddBookPage() {
     );
   }
 
-  const handleFileChange = (file: File | undefined) => {
-    if (!file) return;
-    setImageFile(file);
-    setPreview(URL.createObjectURL(file));
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!imageFile) {
-      toast.error("Please select a book cover image.");
-      return;
-    }
-
     setSubmitting(true);
+
     const formData = new FormData(e.currentTarget);
 
     try {
-      // 1. Upload image to ImgBB
-      const imgData = new FormData();
-      imgData.append("image", imageFile);
-
-      const imgRes = await fetch(
-        `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
-        { method: "POST", body: imgData }
-      );
-      const imgJson = await imgRes.json();
-
-      if (!imgJson.success) {
-        throw new Error("Image upload to ImgBB failed.");
-      }
-
-      // 2. Save book to MongoDB via Express API
       const newBook = {
-        title: String(formData.get("title")),
-        author: String(formData.get("author")),
-        category: String(formData.get("category")),
-        image: imgJson.data.display_url,
-        description: String(formData.get("description")),
+        title: String(formData.get("title") ?? "").trim(),
+        author: String(formData.get("author") ?? "").trim(),
+        category: String(formData.get("category") ?? "Fiction"),
+        totalCopies: Number(formData.get("totalCopies") ?? 1),
+        image: imageUrl.trim(),
+        description: String(formData.get("description") ?? "").trim(),
         userName: session.user.name,
         userEmail: session.user.email,
       };
@@ -79,7 +53,10 @@ export default function AddBookPage() {
         body: JSON.stringify(newBook),
       });
 
-      if (!res.ok) throw new Error("Failed to save book.");
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to add book.");
+      }
 
       toast.success("Book added to BookNook!");
       router.push("/my-books");
@@ -92,20 +69,21 @@ export default function AddBookPage() {
 
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-      <div className="rounded-3xl border border-[#E5E4E0] bg-white p-6 sm:p-10 shadow-sm">
+      <div className="rounded-3xl border border-base-300 bg-base-200 p-6 sm:p-10 shadow-sm">
         <div className="mb-8">
-          <h1 className="font-serif text-3xl font-bold text-[#1A1A1A]">
+          <h1 className="font-serif text-3xl font-bold text-base-content">
             Add a New Book
           </h1>
-          <p className="mt-1.5 text-sm text-[#666666]">
+          <p className="mt-1.5 text-sm text-base-content/70">
             Share a book from your collection with the BookNook community.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Book Title & Author */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="mb-1.5 block text-sm font-medium">
+              <label className="mb-1.5 block text-sm font-medium text-base-content">
                 Book Title
               </label>
               <input
@@ -113,12 +91,12 @@ export default function AddBookPage() {
                 name="title"
                 required
                 placeholder="e.g., The Midnight Library"
-                className="w-full rounded-xl border border-[#E5E4E0] bg-[#FAF9F6] px-4 py-3 text-sm outline-none focus:border-[#7A203B] focus:bg-white"
+                className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium">
+              <label className="mb-1.5 block text-sm font-medium text-base-content">
                 Author Name
               </label>
               <input
@@ -126,62 +104,91 @@ export default function AddBookPage() {
                 name="author"
                 required
                 placeholder="e.g., Matt Haig"
-                className="w-full rounded-xl border border-[#E5E4E0] bg-[#FAF9F6] px-4 py-3 text-sm outline-none focus:border-[#7A203B] focus:bg-white"
+                className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
               />
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-sm font-medium">
-              Category
-            </label>
-            <select
-              name="category"
-              required
-              defaultValue="Fiction"
-              className="w-full rounded-xl border border-[#E5E4E0] bg-[#FAF9F6] px-4 py-3 text-sm outline-none focus:border-[#7A203B] focus:bg-white"
-            >
-              <option value="Fiction">Fiction</option>
-              <option value="Science">Science</option>
-              <option value="History">History</option>
-              <option value="Kids">Kids</option>
-              <option value="Others">Others</option>
-            </select>
-          </div>
-
-          {/* Book Cover Upload */}
-          <div>
-            <label className="mb-1.5 block text-sm font-medium">
-              Book Cover Image
-            </label>
-            <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#E5E4E0] bg-[#FAF9F6] p-6 cursor-pointer hover:border-[#7A203B] transition-colors">
-              {preview ? (
-                <img
-                  src={preview}
-                  alt="Cover Preview"
-                  className="h-40 w-28 object-cover rounded-lg shadow"
-                />
-              ) : (
-                <div className="text-center space-y-1">
-                  <UploadCloud className="w-8 h-8 mx-auto text-[#7A203B]" />
-                  <p className="text-sm font-medium text-[#1A1A1A]">
-                    Click to upload book cover
-                  </p>
-                  <p className="text-xs text-[#666666]">PNG, JPG up to 5MB</p>
-                </div>
-              )}
-              <input
-                type="file"
-                accept="image/*"
+          {/* Category & Total Copies */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-base-content">
+                Category
+              </label>
+              <select
+                name="category"
                 required
-                onChange={(e) => handleFileChange(e.target.files?.[0])}
-                className="hidden"
+                defaultValue="Fiction"
+                className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
+              >
+                <option value="Fiction">Fiction</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Kids">Kids</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-base-content">
+                Total Copies
+              </label>
+              <input
+                type="number"
+                name="totalCopies"
+                min={1}
+                defaultValue={1}
+                required
+                placeholder="e.g., 5"
+                className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
               />
-            </label>
+            </div>
           </div>
 
+          {/* Book Cover Image URL */}
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
+            <label className="mb-1.5 block text-sm font-medium text-base-content">
+              Book Image URL
+            </label>
+            <input
+              type="url"
+              name="image"
+              required
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+              placeholder="https://i.ibb.co/your-book-cover.jpg"
+              className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
+            />
+            <p className="mt-1.5 text-xs text-base-content/60">
+              Upload your cover to ImgBB or Postimages and paste the direct image URL here.
+            </p>
+
+            {/* Live Cover Preview */}
+            {imageUrl && (
+              <div className="mt-3 flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 p-3">
+                <img
+                  src={imageUrl}
+                  alt="Book Cover Preview"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="h-24 w-16 rounded-lg border border-base-300 object-cover"
+                />
+                <div>
+                  <p className="text-xs font-semibold text-base-content">
+                    Cover Preview
+                  </p>
+                  <p className="text-xs text-base-content/60">
+                    This image will appear on the book card and details page.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Short Description */}
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-base-content">
               Short Description
             </label>
             <textarea
@@ -189,33 +196,33 @@ export default function AddBookPage() {
               rows={4}
               required
               placeholder="Write a brief summary of what this book is about..."
-              className="w-full rounded-xl border border-[#E5E4E0] bg-[#FAF9F6] px-4 py-3 text-sm outline-none focus:border-[#7A203B] focus:bg-white"
+              className="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content outline-none focus:border-[#7A203B]"
             />
           </div>
 
           {/* Read-Only User Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#666666]">
+              <label className="mb-1.5 block text-sm font-medium text-base-content/70">
                 Added By (Name)
               </label>
               <input
                 type="text"
                 value={session.user.name || ""}
                 readOnly
-                className="w-full rounded-xl border border-[#E5E4E0] bg-gray-100 px-4 py-3 text-sm text-[#666666] cursor-not-allowed"
+                className="w-full rounded-xl border border-base-300 bg-base-300/50 px-4 py-3 text-sm text-base-content/70 cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#666666]">
+              <label className="mb-1.5 block text-sm font-medium text-base-content/70">
                 Added By (Email)
               </label>
               <input
                 type="email"
                 value={session.user.email || ""}
                 readOnly
-                className="w-full rounded-xl border border-[#E5E4E0] bg-gray-100 px-4 py-3 text-sm text-[#666666] cursor-not-allowed"
+                className="w-full rounded-xl border border-base-300 bg-base-300/50 px-4 py-3 text-sm text-base-content/70 cursor-not-allowed"
               />
             </div>
           </div>
@@ -225,7 +232,7 @@ export default function AddBookPage() {
             disabled={submitting}
             className="btn w-full rounded-full border-none bg-[#7A203B] hover:bg-[#5E172C] text-white font-semibold py-3"
           >
-            {submitting ? "Uploading & Saving..." : "Add Book"}
+            {submitting ? "Adding Book..." : "Add Book"}
           </button>
         </form>
       </div>
