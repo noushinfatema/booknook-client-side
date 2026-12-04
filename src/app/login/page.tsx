@@ -3,6 +3,7 @@
 import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import toast from "react-hot-toast";
 import { Eye, EyeOff, BookOpen } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
@@ -19,7 +20,7 @@ function LoginFormContent() {
   const [googleLoading, setGoogleLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [infoMessage, setInfoMessage] = useState<string>(
-    justRegistered ? "Account created successfully! Please log in." : ""
+    justRegistered ? "Account created successfully! Please log in." : "",
   );
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
@@ -39,14 +40,18 @@ function LoginFormContent() {
       });
 
       if (error) {
-        setErrorMessage(error.message || "Invalid email or password.");
+        const msg = error.message || "Invalid email or password.";
+        setErrorMessage(msg);
+        toast.error(msg);
         return;
       }
 
+      toast.success("Welcome back to BookNook!");
       router.push(callbackUrl);
       router.refresh();
     } catch (error) {
       setErrorMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
       console.error(error);
     } finally {
       setLoading(false);
@@ -63,6 +68,7 @@ function LoginFormContent() {
       });
     } catch (error) {
       setErrorMessage("Google login failed. Please try again.");
+      toast.error("Google login failed. Please try again.");
       console.error(error);
       setGoogleLoading(false);
     }
@@ -150,7 +156,7 @@ function LoginFormContent() {
                   type="button"
                   onClick={() =>
                     setInfoMessage(
-                      "Password reset is disabled for demo evaluation."
+                      "Password reset is disabled for demo evaluation.",
                     )
                   }
                   className="text-xs font-medium text-[#7A203B] hover:underline cursor-pointer"
@@ -234,7 +240,9 @@ function LoginFormContent() {
               />
             </svg>
             <span>
-              {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+              {googleLoading
+                ? "Connecting to Google..."
+                : "Continue with Google"}
             </span>
           </button>
 
