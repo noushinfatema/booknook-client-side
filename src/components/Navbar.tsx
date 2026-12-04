@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, Menu } from "lucide-react";
+import toast from "react-hot-toast";
 import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Navbar() {
@@ -11,15 +12,19 @@ export default function Navbar() {
   const { data: session, isPending } = useSession();
 
   const handleLogout = async () => {
-    await signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.push("/login");
-          router.refresh();
-        },
+  await signOut({
+    fetchOptions: {
+      onSuccess: () => {
+        toast.success("Logged out successfully!");
+        router.push("/login");
+        router.refresh();
       },
-    });
-  };
+      onError: () => {
+        toast.error("Failed to log out. Please try again.");
+      },
+    },
+  });
+};
 
   // Public routes shown to everyone
   const publicLinks = [

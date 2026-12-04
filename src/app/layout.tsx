@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Merriweather } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -24,6 +25,21 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="booknook">
       <body className={`${inter.variable} ${merriweather.variable} font-sans min-h-screen flex flex-col bg-base-100 text-base-content`}>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 3000,
+            style: {
+              background: "#FFFFFF",
+              color: "#1A1A1A",
+              border: "1px solid #E5E4E0",
+              borderRadius: "9999px",
+              padding: "12px 20px",
+              fontSize: "14px",
+              fontWeight: 500,
+            },
+          }}
+        />
         <Navbar />
         <main className="grow">
           {children}</main>
