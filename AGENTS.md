@@ -36,3 +36,29 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Verification
+
+No test suite, no CI, no pre-commit hooks. The full check is, in order:
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+- `npm run lint` runs plain `eslint` (flat config in `eslint.config.mjs`), not `next lint`.
+- There is no `typecheck` script — use `npx tsc --noEmit` directly.
+
+## Layout
+
+- Single package (not a monorepo). App Router code lives in `src/app/`; `@/*` maps to `./src/*`.
+- npm is the package manager (`package-lock.json`).
+
+## This repo's Next.js config (next.config.ts)
+
+- `cacheComponents: true` + `partialPrefetching: true`: the Cache Components model — routes are dynamic by default; cache opt-in via `use cache` / `cacheTag` / `cacheLife`. No `runtime` route segment config (Node runtime only).
+- `reactCompiler: true` (React Compiler) is enabled.
+- Tailwind CSS v4: no `tailwind.config.*` or `postcss.config.*`. CSS loads through the Turbopack `*.css` rule in `next.config.ts` plus `@import "tailwindcss"` in `src/app/globals.css`. Don't add config files for it.
+- Next 16 breaking changes you will hit: `params` / `searchParams` / `cookies()` / `headers()` are async-only; `PageProps<'/...'>` and `LayoutProps<'/...'>` are global types (no import needed); `middleware` is renamed `proxy`.
+- All `<!-- BEGIN:nextjs-* -->` blocks in this file are machine-managed by `next dev` — edit only content outside them and commit the file with your work.
