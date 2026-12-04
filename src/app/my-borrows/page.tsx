@@ -121,7 +121,7 @@ export default function MyBorrowsPage() {
       {borrows.length === 0 ? (
         <div className="rounded-3xl border border-base-300 bg-base-200 p-12 text-center">
           <p className="text-base-content/70">
-            You don&apos;t have any borrowed books right now.
+            You don't have any borrowed books right now.
           </p>
         </div>
       ) : (
