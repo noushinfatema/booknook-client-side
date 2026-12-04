@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Project Name :  📚 BookNook — Client
 
-## Getting Started
+Live Site: [https://booknook-library.vercel.app](https://booknook-library.vercel.app) *
 
-First, run the development server:
+BookNook is a community-driven online library platform where readers can share books from their personal collections, explore titles across genres, and borrow or return copies effortlessly.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* Authentication & Server-Side Route Protection: Supports Email/Password and Google OAuth sign-in via BetterAuth, combined with Next.js `proxy.ts` route protection and JWT-authenticated API requests.
+* Real-Time Copy Availability: Displays live `availableCopies` counts on book cards and details pages, automatically disabling borrowing when all copies are checked out.
+* Personal Library & Borrow Management: Authenticated users can add books with live cover URL previews, edit or delete their shared titles in **My Books**, and track or return loans in **My Borrows**.
+* Genre Filtering via URL Query Parameters: Browse the entire catalog or filter books by category (*Fiction*, *Science*, *History*, *Kids*, and *Others*) using clean URL search params.
+* Adaptive Dark & Light Theme Support: Built with Tailwind CSS and DaisyUI semantic tokens for smooth switching between light and dark reading modes across desktop and mobile devices.
+* User Profile Customization: Allows members to view their account details and update their display name and profile avatar URL from **My Profile**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **Framework:** Next.js 16 (App Router), React, TypeScript
+* **Styling:** Tailwind CSS, DaisyUI, Lucide React
+* **Auth & Notifications:** BetterAuth (`jwtClient` plugin), React Hot Toast
 
-## Learn More
+## 🚀 Local Setup
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install
