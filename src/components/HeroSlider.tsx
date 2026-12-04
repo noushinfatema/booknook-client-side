@@ -15,24 +15,27 @@ const slides = [
     title: "Discover Your Next Great Escape",
     subtitle:
       "Explore hundreds of community-shared titles across fiction, science, and history—completely free to borrow.",
+    // Moody dark library shelves with deep shadows that make the white button pop
     image:
-      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1920&q=85",
   },
   {
     id: 2,
     title: "Share the Stories You Love",
     subtitle:
       "Have books gathering dust on your shelf? List them on BookNook and connect with fellow readers in your community.",
+    // Minimalist editorial open book on a dark charcoal surface
     image:
-      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1920&q=85",
   },
   {
     id: 3,
     title: "Borrow Simply, Read Endless Worlds",
     subtitle:
       "Track your reading journey, manage your borrowed books, and return them with a single click.",
+    // Rich dark wooden reading room with crimson & leather tones
     image:
-      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=85",
   },
 ];
 
@@ -53,10 +56,10 @@ export default function HeroSlider() {
           <SwiperSlide key={slide.id}>
             <div
               className="relative w-full h-full bg-cover bg-center flex items-center justify-center"
-              style={{ backgroundImage: `url(${slide.image})` }}
+              style={{ backgroundImage: `url("${slide.image}")` }}
             >
-              {/* Dark Overlay for readability */}
-              <div className="absolute inset-0 bg-black/60" />
+              {/* Dark Overlay for text readability */}
+              <div className="absolute inset-0 bg-black/55" />
 
               <div className="relative z-10 max-w-3xl mx-auto px-6 text-center text-white space-y-5">
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
@@ -68,9 +71,15 @@ export default function HeroSlider() {
                 <div className="pt-2">
                   <Link
                     href="/books"
-                    className="btn btn-primary px-8 rounded-full text-base font-semibold shadow-md hover:scale-105 transition-transform"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-[#7A203B] px-7 py-3 text-sm font-bold tracking-wider text-white shadow-md transition-all duration-300 hover:shadow-xl"
                   >
-                    Browse Books
+                    <span>Browse Books</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
                   </Link>
                 </div>
               </div>
