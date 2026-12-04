@@ -4,7 +4,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="relative bg-[#161616] text-white mt-24">
-      {/* Deep Wavy Torn-Paper Top Edge */}
       <div className="w-full overflow-hidden leading-none bg-[#FAF9F6] -mb-px">
         <svg
           viewBox="0 0 1440 200"
@@ -14,7 +13,6 @@ export default function Footer() {
           preserveAspectRatio="none"
         >
           <defs>
-            {/* Heavy Torn-Paper Fiber Displacement Filter */}
             <filter id="heavy-paper-tear" x="-10%" y="-25%" width="120%" height="150%">
               <feTurbulence
                 type="fractalNoise"
@@ -50,21 +48,18 @@ export default function Footer() {
             </filter>
           </defs>
 
-          {/* Back Torn Paper Pulp Layer (Light Gray Fiber) */}
           <path
             filter="url(#heavy-paper-tear)"
             d="M-40 110 C120 155, 250 130, 390 85 C530 40, 650 95, 790 45 C930 -5, 1060 125, 1190 135 C1310 145, 1390 60, 1480 85 L1480 230 L-40 230 Z"
             fill="#DCD9D2"
           />
 
-          {/* Middle Inner Paper Tear Shadow */}
           <path
             filter="url(#heavy-paper-tear)"
             d="M-40 128 C120 172, 250 145, 390 100 C530 55, 650 112, 790 62 C930 12, 1060 142, 1190 152 C1310 162, 1390 78, 1480 102 L1480 230 L-40 230 Z"
             fill="#B8B4AC"
           />
 
-          {/* Foreground Charcoal Footer Tear */}
           <path
             filter="url(#heavy-paper-tear)"
             d="M-40 142 C120 185, 250 158, 390 112 C530 68, 650 125, 790 75 C930 25, 1060 155, 1190 165 C1310 175, 1390 92, 1480 115 L1480 230 L-40 230 Z"
@@ -73,10 +68,9 @@ export default function Footer() {
         </svg>
       </div>
 
-      {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10">
-          {/* Column 1: Logo & Short Description */}
+        
           <div className="space-y-3">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <svg
@@ -113,8 +107,6 @@ export default function Footer() {
               share, and borrow books effortlessly.
             </p>
           </div>
-
-          {/* Column 2: Contact Info */}
           <div className="space-y-3 text-sm text-gray-300">
             <h4 className="font-serif font-bold text-white text-lg">
               Contact Us
@@ -133,7 +125,6 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Column 3: Social Links (with New X Logo) */}
           <div className="space-y-3 md:text-right">
             <h4 className="font-serif font-bold text-white text-lg">
               Follow BookNook
@@ -142,7 +133,7 @@ export default function Footer() {
               Stay updated with newly added reads from our community.
             </p>
             <div className="flex items-center md:justify-end gap-3 pt-1">
-              {/* New X Logo */}
+             
               <a
                 href="https://x.com"
                 target="_blank"
@@ -155,7 +146,6 @@ export default function Footer() {
                 </svg>
               </a>
 
-              {/* Facebook */}
               <a
                 href="https://facebook.com"
                 target="_blank"
@@ -168,7 +158,6 @@ export default function Footer() {
                 </svg>
               </a>
 
-              {/* Instagram */}
               <a
                 href="https://instagram.com"
                 target="_blank"
@@ -183,10 +172,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
-        {/* Copyright Line */}
         <div className="pt-6 border-t border-white/10 text-center text-xs sm:text-sm text-gray-400">
-          <p>© {new Date().getFullYear()} BookNook. All rights reserved.</p>
+          <p>© 2026 BookNook. All rights reserved.</p>
         </div>
       </div>
     </footer>
