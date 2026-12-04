@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, BookOpen } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
@@ -42,10 +43,11 @@ const RegisterPage = () => {
     const password = String(formData.get("password") ?? "");
     const image = String(formData.get("image") ?? "").trim();
 
-    // Validate password before calling BetterAuth
+    // Password validation toast
     const validationMsg = validatePassword(password);
     if (validationMsg) {
       setPasswordError(validationMsg);
+      toast.error(validationMsg);
       return;
     }
 
@@ -60,17 +62,19 @@ const RegisterPage = () => {
       });
 
       if (error) {
-        setErrorMessage(error.message || "Registration failed. Please try again.");
+        const msg = error.message || "Registration failed. Please try again.";
+        setErrorMessage(msg);
+        toast.error(msg);
         return;
       }
 
-      // Sign out immediately so the user is directed to the Login page as required
       await authClient.signOut();
-
+      toast.success("Account created! Please log in.");
       router.push("/login?registered=true");
       router.refresh();
     } catch (error: unknown) {
       setErrorMessage("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
       console.error(error);
     } finally {
       setLoading(false);
@@ -87,6 +91,7 @@ const RegisterPage = () => {
       });
     } catch (error) {
       setErrorMessage("Google sign-in failed. Please try again.");
+      toast.error("Google sign-in failed. Please try again.");
       console.error(error);
       setGoogleLoading(false);
     }
@@ -300,7 +305,9 @@ const RegisterPage = () => {
               />
             </svg>
             <span>
-              {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+              {googleLoading
+                ? "Connecting to Google..."
+                : "Continue with Google"}
             </span>
           </button>
 
