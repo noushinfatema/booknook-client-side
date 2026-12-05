@@ -11,11 +11,10 @@ interface Book {
   createdAt?: string;
 }
 
-// Fetch latest 6 books from Express Backend
 async function getLatestBooks(): Promise<Book[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/books`, {
-      cache: "no-store", // Always fetch fresh arrivals
+    const res = await fetch(`${process.env.API_URL}/books`, {
+      cache: "no-store", 
     });
 
     if (!res.ok) return [];
@@ -42,10 +41,9 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-20 pb-20">
-      {/* 1. Banner / Slider */}
+    
       <HeroSlider />
 
-      {/* 2. New Arrivals (Dynamic - Latest 6 Books) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-base-content">
@@ -67,7 +65,7 @@ export default async function HomePage() {
                 key={book._id}
                 className="card bg-base-100 border border-base-300 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
               >
-                {/* Uniform Image Container */}
+             
                 <figure className="h-64 w-full overflow-hidden bg-base-200">
                   <img
                     src={book.image}
@@ -76,7 +74,6 @@ export default async function HomePage() {
                   />
                 </figure>
 
-                {/* Equal Height Card Body */}
                 <div className="card-body flex flex-col justify-between flex-grow p-6">
                   <div className="space-y-2">
                     <span className="badge badge-secondary badge-outline text-xs font-medium">
@@ -104,7 +101,6 @@ export default async function HomePage() {
           </div>
         )}
 
-        {/* See All Books Button */}
         <div className="text-center mt-12">
           <Link
             href="/books"
@@ -115,7 +111,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Extra Section 1: How Borrowing Works */}
       <section className="bg-base-200 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
@@ -161,7 +156,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Extra Section 2: Top Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-base-content">

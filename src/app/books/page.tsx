@@ -94,7 +94,6 @@ function AllBooksContent() {
         </p>
       </div>
 
-      {/* Category Filter Pills */}
       <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
         {categoryFilters.map((cat) => {
           const isSelected = activeCategory.toLowerCase() === cat.toLowerCase();

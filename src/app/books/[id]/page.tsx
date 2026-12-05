@@ -115,7 +115,6 @@ export default function BookDetailsPage() {
         throw new Error(data.message || data.msg || "Failed to borrow book.");
       }
 
-      // Decrement local available copies immediately in UI
       setBook((prev) =>
         prev
           ? {
@@ -158,7 +157,7 @@ export default function BookDetailsPage() {
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 py-14">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 rounded-3xl border border-base-300 bg-base-200 p-6 sm:p-10 shadow-sm">
-        {/* Book Cover */}
+      
         <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100 h-[420px]">
           <img
             src={book.image}
@@ -167,7 +166,6 @@ export default function BookDetailsPage() {
           />
         </div>
 
-        {/* Book Info */}
         <div className="flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -235,7 +233,6 @@ export default function BookDetailsPage() {
         </div>
       </div>
 
-      {/* Borrow Modal */}
       {isModalOpen && session?.user && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
           <div className="w-full max-w-md rounded-3xl bg-base-200 p-6 sm:p-8 shadow-2xl border border-base-300">
