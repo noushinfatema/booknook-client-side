@@ -50,7 +50,7 @@ export default function HeroSlider() {
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         navigation={true}
-        className="h-[460px] md:h-[540px] w-full"
+        className="h-115] md:h-135 w-full"
       >
         {slides.map((slide) => (
           <SwiperSlide key={slide.id}>
@@ -58,7 +58,7 @@ export default function HeroSlider() {
               className="relative w-full h-full bg-cover bg-center flex items-center justify-center"
               style={{ backgroundImage: `url("${slide.image}")` }}
             >
-              {/* Dark Overlay for text readability */}
+             
               <div className="absolute inset-0 bg-black/55" />
 
               <div className="relative z-10 max-w-3xl mx-auto px-6 text-center text-white space-y-5">

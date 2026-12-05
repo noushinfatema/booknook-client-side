@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Merriweather } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -14,7 +15,8 @@ const merriweather = Merriweather({
 
 export const metadata: Metadata = {
   title: "BookNook | Home",
-  description: "Your cozy neighborhood digital library to share, discover, and borrow books.",
+  description:
+    "Your cozy neighborhood digital library to share, discover, and borrow books.",
 };
 
 export default function RootLayout({
@@ -24,7 +26,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-theme="booknook">
-      <body className={`${inter.variable} ${merriweather.variable} font-sans min-h-screen flex flex-col bg-base-100 text-base-content`}>
+      <body
+        className={`${inter.variable} ${merriweather.variable} font-sans min-h-screen flex flex-col bg-base-100 text-base-content`}
+      >
         <Toaster
           position="top-right"
           toastOptions={{
@@ -40,9 +44,14 @@ export default function RootLayout({
             },
           }}
         />
-        <Navbar />
-        <main className="grow">
-          {children}</main>
+        <Suspense
+          fallback={
+            <div className="h-20 bg-base-100 border-b border-base-300" />
+          }
+        >
+          <Navbar />
+        </Suspense>
+        <main className="grow">{children}</main>
         <Footer />
       </body>
     </html>

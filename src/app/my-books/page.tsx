@@ -238,7 +238,6 @@ export default function MyBooksPage() {
         </div>
       )}
 
-      {/* Edit Book Modal */}
       {editingBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
           <div className="w-full max-w-lg rounded-3xl bg-base-200 p-6 sm:p-8 shadow-2xl border border-base-300 max-h-[90vh] overflow-y-auto">
@@ -359,7 +358,6 @@ export default function MyBooksPage() {
         </div>
       )}
 
-      {/* Custom Confirm Delete Modal */}
       {deletingBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
           <div className="w-full max-w-md rounded-3xl bg-base-200 p-6 sm:p-8 shadow-2xl border border-base-300 text-center space-y-4">
